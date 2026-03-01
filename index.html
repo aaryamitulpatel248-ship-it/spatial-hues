@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Spatial Hues</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Spatial Hues</div>
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="#about">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Architectural Portfolio</h1>
+    <p>Dhara Patel</p>
+    <button onclick="window.location.href=''">
+      View Portfolio
+    </button>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>About</h2>
+  <p>
+    I am an architecture student driven by curiosity and passion
+    for creating meaningful spatial experiences. My approach
+    balances concept and usability while exploring narratives
+    through space, material, and light.
+  </p>
+  <button>Download CV</button>
+</section>
+
+<!-- FEATURED PROJECT SLIDER -->
+
+<section class="featured-project">
+
+  <div class="project-container">
+    <button class="nav-btn left" onclick="prevSlide()">&#10094;</button>
+    <img id="sliderImage" src="slide1.jpg" class="featured-image">
+    <button class="nav-btn right" onclick="nextSlide()">&#10095;</button>
+  </div>
+
+  <div class="project-details">
+    <h3 id="projectTitle">The Avian Ballet</h3>
+    <p id="projectDesc">
+      Inspired by the kinetic grace of motion, this conceptual bridge transforms
+      biomechanics into structural form.
+    </p>
+  </div>
+
+</section>
+
+<!-- PROJECT 1 CLICKABLE HEADING -->
+
+<div class="project-link">
+  <a href="project1.html">
+    <h2>Project 1</h2>
+  </a>
+</div>
+
+<section class="projects">
+  <h2>A Compilation Of The Projects</h2>
+  <img src="project1.jpg" alt="Project Preview">
+</section>
+
+<section class="model">
+  <h2>Explore 3D Model</h2>
+  <img src="model.jpg" alt="3D Model">
+  <button>View 3D</button>
+</section>
+
+<section class="video">
+  <h2>Project Film</h2>
+  <iframe width="800" height="450"
+    src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
+    frameborder="0"
+    allowfullscreen>
+  </iframe>
+</section>
+
+<section class="skills">
+  <h2>Software Skills</h2>
+  <div class="skill-icons">
+    <div>AutoCAD</div>
+    <div>SketchUp</div>
+    <div>Revit</div>
+    <div>Photoshop</div>
+    <div>Illustrator</div>
+    <div>Lumion</div>
+  </div>
+</section>
+
+<footer>
+  <p>Spatial Hues</p>
+  <p>Hues of Space, Echoes of Design</p>
+</footer>
+
+<script>
+  const images = [
+    "slide1.jpg",
+    "slide2.jpg",
+    "slide3.jpg",
+    "slide4.jpg",
+    "slide5.jpg",
+    "slide6.jpg",
+    "slide7.jpg"
+  ];
+
+  const titles = [
+    "The Avian Ballet",
+    "The Earthen Arc",
+    "The Fragmented Continuum",
+    "The Rooted Resonance",
+    "The Form Unfolded",
+    "The Quiet Dwelling",
+    "The Spatial Dialogue"
+  ];
+
+  const descriptions = [
+    "Inspired by kinetic grace translated into structure.",
+    "A climate-responsive form emerging from landscape.",
+    "Layered spatial organization and abstraction.",
+    "Context-driven contemporary interpretation.",
+    "Exploring unfolding geometry and transitions.",
+    "Light, shadow and quiet minimalism.",
+    "Dialogue between structure and void."
+  ];
+
+  let currentIndex = 0;
+
+  function updateSlide() {
+    document.getElementById("sliderImage").src = images[currentIndex];
+    document.getElementById("projectTitle").innerText = titles[currentIndex];
+    document.getElementById("projectDesc").innerText = descriptions[currentIndex];
+  }
+
+  function nextSlide() {
+    currentIndex = (currentIndex + 1) % images.length;
+    updateSlide();
+  }
+
+  function prevSlide() {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    updateSlide();
+  }
+</script>
+
+</body>
+</html>
